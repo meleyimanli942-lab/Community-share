@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PaylaşDəyiş — Atma, Paylaş və ya Dəyişdir!</title>
+  <style>
+    :root {
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --secondary: #3b82f6;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --free-bg: #dcfce7;
+      --free-text: #166534;
+      --swap-bg: #dbeafe;
+      --swap-text: #1e40af;
+      --need-bg: #fef3c7;
+      --need-text: #92400e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    /* Navbar */
+    header {
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 10px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--card-bg);
+      color: var(--primary-dark);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+      padding: 40px 20px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 0 auto 24px;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* Search & Filters */
+    .filter-bar {
+      max-width: 1100px;
+      margin: -26px auto 24px;
+      padding: 0 20px;
+    }
+
+    .filter-box {
+      background: var(--card-bg);
+      padding: 16px;
+      border-radius: 14px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 12px;
+    }
+
+    .filter-box input,
+    .filter-box select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.95rem;
+      outline: none;
+      background: #fff;
+    }
+
+    .filter-box input:focus,
+    .filter-box select:focus {
+      border-color: var(--primary);
+    }
+
+    /* Main Content */
+    main {
+      max-width: 1100px;
+      margin: 0 auto 50px;
+      padding: 0 20px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .section-header h2 {
+      font-size: 1.3rem;
+    }
+
+    .count-badge {
+      background: #e2e8f0;
+      color: var(--text-main);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .card-badges {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .badge-free {
+      background: var(--free-bg);
+      color: var(--free-text);
+    }
+
+    .badge-swap {
+      background: var(--swap-bg);
+      color: var(--swap-text);
+    }
+
+    .badge-need {
+      background: var(--need-bg);
+      color: var(--need-text);
+    }
+
+    .badge-cat {
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 16px;
+    }
+
+    .card-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .user-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .user-meta div {
+      margin-bottom: 2px;
+    }
+
+    .btn-contact {
+      background: #f1f5f9;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-contact:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 50px 20px;
+      background: var(--card-bg);
+      border-radius: 14px;
+      border: 1px dashed var(--border);
+      color: var(--text-muted);
+      grid-column: 1 / -1;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 480px;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.15);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 12px 0 18px;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .checkbox-row input {
+      width: 17px;
+      height: 17px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .filter-box {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Üst Menyu -->
+  <header>
+    <div class="nav-container">
+      <div class="logo" onclick="resetFilters()">♻️ PaylaşDəyiş</div>
+
+      <div class="nav-tabs">
+        <button class="tab-btn active" id="tab-offers" onclick="switchSection('offer')">Təklif Olunanlar</button>
+        <button class="tab-btn" id="tab-needs" onclick="switchSection('need')">Ehtiyac Siyahısı</button>
+      </div>
+
+      <button class="btn-primary" onclick="openModal('addModal')">+ Yeni Elan</button>
+    </div>
+  </header>
+
+  <!-- Giriş Hissəsi -->
+  <section class="hero">
+    <h1>Atma, Paylaş və ya Dəyişdir!</h1>
+    <p>Artıq istifadə etmədiyin əşyaları qonşularınla paylaş, ehtiyacın olanları anonim və ya açıq şəkildə qeyd et.</p>
+  </section>
+
+  <!-- Axtarış və Filtrlər -->
+  <div class="filter-bar">
+    <div class="filter-box">
+      <input type="text" id="searchInput" placeholder="Əşya adı axtar (məs: kitab, velosiped)..." oninput="renderItems()" />
+      
+      <select id="categoryFilter" onchange="renderItems()">
+        <option value="all">Bütün Kateqoriyalar</option>
+        <option value="Kitab">Kitab</option>
+        <option value="İdman">İdman</option>
+        <option value="Texnika">Texnika</option>
+        <option value="Geyim">Geyim</option>
+        <option value="Ev əşyaları">Ev əşyaları</option>
+      </select>
+
+      <select id="typeFilter" onchange="renderItems()">
+        <option value="all">Bütün Növlər</option>
+        <option value="Pulsuz verilir">Pulsuz verilir</option>
+        <option value="Dəyişdirilir">Dəyişdirilir</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Elanlar Siyahısı -->
+  <main>
+    <div class="section-header">
+      <h2 id="sectionTitle">Paylaşılan və Dəyişdirilən Əşyalar</h2>
+      <span class="count-badge" id="itemCount">0 elan</span>
+    </div>
+
+    <div class="cards-grid" id="cardsGrid"></div>
+  </main>
+
+  <!-- Yeni Elan Əlavə Etmə Pəncərəsi -->
+  <div class="modal-overlay" id="addModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Yeni Elan Yerləşdir</h3>
+        <button class="close-btn" onclick="closeModal('addModal')">&times;</button>
+      </div>
+
+      <form id="addForm" onsubmit="addNewItem(event)">
+        <div class="form-group">
+          <label>Elan bölməsi</label>
+          <select id="itemSection" onchange="toggleTypeSelect()">
+            <option value="offer">Əşya paylaşıram / dəyişdirirəm (Təklif)</option>
+            <option value="need">Əşya axtarıram (Ehtiyac Siyahısı)</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="typeGroup">
+          <label>Elan növü</label>
+          <select id="itemType">
+            <option value="Pulsuz verilir">Pulsuz verilir</option>
+            <option value="Dəyişdirilir">Dəyişdirilir</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Kateqoriya</label>
+          <select id="itemCategory">
+            <option value="Kitab">Kitab</option>
+            <option value="İdman">İdman</option>
+            <option value="Texnika">Texnika</option>
+            <option value="Geyim">Geyim</option>
+            <option value="Ev əşyaları">Ev əşyaları</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Əşyanın adı *</label>
+          <input type="text" id="itemTitle" required placeholder="Məs: Dünya Ədəbiyyatı Seçmələri" />
+        </div>
+
+        <div class="form-group">
+          <label>Qısa təsvir *</label>
+          <textarea id="itemDesc" required placeholder="Əşyanın vəziyyəti və ya nə ilə dəyişdirmək istədiyiniz..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Ərazi / Ünvan *</label>
+          <input type="text" id="itemLocation" required placeholder="Məs: Mərkəz, Park yaxınlığı" />
+        </div>
+
+        <div class="form-group" id="authorGroup">
+          <label>Adınız</label>
+          <input type="text" id="itemAuthor" placeholder="Məs: Aysel M." />
+        </div>
+
+        <div class="form-group">
+          <label>Əlaqə vasitəsi (Telefon və ya Telegram/Instagram) *</label>
+          <input type="text" id="itemContact" required placeholder="Məs: +994 50 000 00 00 və ya @istifadeci" />
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="isAnon" onchange="toggleAnonInput()" />
+          <span>Anonim İstifadəçi 🕵️ kimi paylaş</span>
+        </label>
+
+        <button type="submit" class="btn-primary" style="width: 100%;">Elanı Dərc Et</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Əlaqə Pəncərəsi -->
+  <div class="modal-overlay" id="contactModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="contactModalTitle">Əlaqə Saxla</h3>
+        <button class="close-btn" onclick="closeModal('contactModal')">&times;</button>
+      </div>
+      <p id="contactModalBody" style="margin-bottom: 16px; color: #334155;"></p>
+      <div class="form-group">
+        <label>Qısa mesaj göndər:</label>
+        <textarea id="quickMsg" placeholder="Salam, bu elanla bağlı yazırdım..."></textarea>
+      </div>
+      <button class="btn-primary" style="width: 100%;" onclick="sendQuickMessage()">Mesajı Göndər</button>
+    </div>
+  </div>
+
+  <script>
+    // Başlanğıc nümunə elanlar
+    const defaultItems = [
+      {
+        id: 1,
+        section: 'offer',
+        type: 'Pulsuz verilir',
+        category: 'Kitab',
+        title: 'Dünya Ədəbiyyatı Seçmələri (5 kitab)',
+        desc: 'Oxuyub bitirdiyim klassik əsərlərdir. Vəziyyəti əladır, oxumaq istəyən tələbələrə pulsuz verirəm.',
+        location: 'Mərkəz, Park yaxınlığı',
+        author: 'Aysel M.',
+        contact: 'Telegram: @aysel_kitab'
+      },
+      {
+        id: 2,
+        section: 'offer',
+        type: 'Dəyişdirilir',
+        category: 'İdman',
+        title: 'Qantel dəsti (2 ədəd 5 kq)',
+        desc: 'Evdə idman üçün istifadə olunub. Şahmat taxtası və ya stolüstü oyunla dəyişdirə bilərəm.',
+        location: 'Yeni Yaşayış Massivi',
+        author: 'Anonim İstifadəçi 🕵️',
+        contact: 'Platforma daxili mesaj'
+      },
+      {
+        id: 3,
+        section: 'offer',
+        type: 'Pulsuz verilir',
+        category: 'Texnika',
+        title: 'Köhnə Noutbuk Çantası (15.6 düym)',
+        desc: 'Zəncirbəndi işləkdir, heç bir cırığı yoxdur. Ehtiyacı olan birinə hədiyyə edilir.',
+        location: 'Stansiya ərazisi',
+        author: 'Rəşad K.',
+        contact: '+994 55 123 45 67'
+      },
+      {
+        id: 4,
+        section: 'need',
+        type: 'Ehtiyac var',
+        category: 'Kitab',
+        title: 'İngilis dili qrammatika kitabları (B1-B2)',
+        desc: 'Hazırlıq üçün ehtiyacım var. İstifadə etməyən varsa müvəqqəti və ya daimi götürə bilərəm.',
+        location: 'Kollec ətrafı',
+        author: 'Anonim İstifadəçi 🕵️',
+        contact: 'Platforma daxili mesaj'
+      }
+    ];
+
+    let items = JSON.parse(localStorage.getItem('paylasDeyisItems')) || defaultItems;
+    let currentSection = 'offer';
+
+    function saveItems() {
+      localStorage.setItem('paylasDeyisItems', JSON.stringify(items));
+    }
+
+    function switchSection(section) {
+      currentSection = section;
+      document.getElementById('tab-offers').classList.toggle('active', section === 'offer');
+      document.getElementById('tab-needs').classList.toggle('active', section === 'need');
+
+      const typeFilter = document.getElementById('typeFilter');
+      const sectionTitle = document.getElementById('sectionTitle');
+
+      if (section === 'offer') {
+        sectionTitle.textContent = 'Paylaşılan və Dəyişdirilən Əşyalar';
+        typeFilter.style.display = 'block';
+      } else {
+        sectionTitle.textContent = 'İcmanın Ehtiyac Siyahısı';
+        typeFilter.style.display = 'none';
+        typeFilter.value = 'all';
+      }
+
+      renderItems();
+    }
+
+    function renderItems() {
+      const search = document.getElementById('searchInput').value.toLowerCase().trim();
+      const category = document.getElementById('categoryFilter').value;
+      const type = document.getElementById('typeFilter').value;
+      const grid = document.getElementById('cardsGrid');
+      const countBadge = document.getElementById('itemCount');
+
+      const filtered = items.filter(item => {
+        const matchSection = item.section === currentSection;
+        const matchSearch = item.title.toLowerCase().includes(search) || item.desc.toLowerCase().includes(search);
+        const matchCat = category === 'all' || item.category === category;
+        const matchType = type === 'all' || item.type === type;
+        return matchSection && matchSearch && matchCat && matchType;
+      });
+
+      countBadge.textContent = `${filtered.length} elan`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state">Axtarışınıza uyğun elan tapılmadı. İlk elanı siz yerləşdirin!</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        let typeClass = 'badge-free';
+        if (item.type === 'Dəyişdirilir') typeClass = 'badge-swap';
+        if (item.section === 'need') typeClass = 'badge-need';
+
+        return `
+          <div class="card">
+            <div>
+              <div class="card-badges">
+                <span class="badge ${typeClass}">${item.type}</span>
+                <span class="badge badge-cat">${item.category}</span>
+              </div>
+              <h3>${item.title}</h3>
+              <p>${item.desc}</p>
+            </div>
+
+            <div class="card-footer">
+              <div class="user-meta">
+                <div>📍 ${item.location}</div>
+                <div>👤 ${item.author}</div>
+              </div>
+              <button class="btn-contact" onclick="openContact('${item.title.replace(/'/g, "\\'")}', '${item.author.replace(/'/g, "\\'")}', '${item.contact.replace(/'/g, "\\'")}')">
+                Əlaqə saxla
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function toggleAnonInput() {
+      const isAnon = document.getElementById('isAnon').checked;
+      document.getElementById('authorGroup').style.display = isAnon ? 'none' : 'block';
+    }
+
+    function toggleTypeSelect() {
+      const sec = document.getElementById('itemSection').value;
+      document.getElementById('typeGroup').style.display = sec === 'offer' ? 'block' : 'none';
+    }
+
+    function addNewItem(e) {
+      e.preventDefault();
+
+      const section = document.getElementById('itemSection').value;
+      const isAnon = document.getElementById('isAnon').checked;
+      const rawAuthor = document.getElementById('itemAuthor').value.trim();
+
+      const newItem = {
+        id: Date.now(),
+        section: section,
+        type: section === 'offer' ? document.getElementById('itemType').value : 'Ehtiyac var',
+        category: document.getElementById('itemCategory').value,
+        title: document.getElementById('itemTitle').value.trim(),
+        desc: document.getElementById('itemDesc').value.trim(),
+        location: document.getElementById('itemLocation').value.trim(),
+        author: isAnon ? 'Anonim İstifadəçi 🕵️' : (rawAuthor || 'İstifadəçi'),
+        contact: document.getElementById('itemContact').value.trim()
+      };
+
+      items.unshift(newItem);
+      saveItems();
+      document.getElementById('addForm').reset();
+      toggleAnonInput();
+      toggleTypeSelect();
+      closeModal('addModal');
+      switchSection(section);
+    }
+
+    function openContact(title, author, contact) {
+      document.getElementById('contactModalTitle').textContent = title;
+      document.getElementById('contactModalBody').innerHTML = `
+        <strong>Paylaşan:</strong> ${author}<br>
+        <strong>Əlaqə məlumatı:</strong> ${contact}
+      `;
+      document.getElementById('quickMsg').value = '';
+      openModal('contactModal');
+    }
+
+    function sendQuickMessage() {
+      const msg = document.getElementById('quickMsg').value.trim();
+      if (!msg) {
+        alert('Zəhmət olmasa mesaj mətnini yazın.');
+        return;
+      }
+      alert('Mesajınız qarşı tərəfə göndərildi!');
+      closeModal('contactModal');
+    }
+
+    function resetFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('categoryFilter').value = 'all';
+      document.getElementById('typeFilter').value = 'all';
+      switchSection('offer');
+    }
+
+    // İlk yüklənmə
+    renderItems();
+  </script>
+</body>
+</html>
